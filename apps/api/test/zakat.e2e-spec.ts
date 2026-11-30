@@ -1,4 +1,4 @@
-import { MetalsService } from '../src/market/metals.service';
+import { CacheService, LAST_KNOWN_TTL_SECONDS } from '../src/cache/cache.service';
 import { createContext, type Agent, type TestContext } from './support';
 
 interface Calc {
@@ -188,8 +188,15 @@ describe('zakat (e2e)', () => {
 
     it('reports when it had to reuse a cached metal price instead of a live one', async () => {
       const { agent } = await ctx.newUser('stale');
-      const cache = Reflect.get(ctx.app.get(MetalsService), 'cache') as Map<string, { at: number }>;
-      cache.forEach((v) => (v.at = Date.now() - 20 * 60_000)); // expire the cache
+      await calc(agent, { cashOnHand: '10' }).expect(201); // fills the price cache
+
+      // Age both metal prices past their freshness window.
+      const cache = ctx.app.get(CacheService);
+      for (const key of ['metal:gold', 'metal:silver']) {
+        const hit = await cache.get<{ usdPerOunce: string; at: number }>(key);
+        expect(hit).toBeDefined();
+        await cache.set(key, { ...hit, at: Date.now() - 20 * 60_000 }, LAST_KNOWN_TTL_SECONDS);
+      }
       const saved = new Map(ctx.prices.data);
       ctx.prices.data.clear(); // the feed goes down
       try {

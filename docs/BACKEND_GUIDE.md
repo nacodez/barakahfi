@@ -97,7 +97,7 @@ DTO classes (`dto/*.ts`) describe and validate what clients may send.
 ## 4. Life of a request: `POST /api/v1/auth/login`
 
 1. The browser calls `/api/v1/auth/login` on the Next.js server, which forwards it to NestJS (`apps/web/next.config.ts`).
-2. `app.setup.ts` middleware runs: Helmet headers, cookie parser, Origin check.
+2. `app.setup.ts` middleware runs: the request logger (gives the request an id), Helmet headers, cookie parser, Origin check.
 3. Guards run: rate limiter (5 attempts a minute for login), then the JWT guard (skipped because the route is `@Public()`).
 4. `ValidationPipe` checks the body against `LoginDto`. Unknown fields are rejected.
 5. `AuthController.login` calls `AuthService.login`:
@@ -106,7 +106,7 @@ DTO classes (`dto/*.ts`) describe and validate what clients may send.
    - `TokenService` signs a 15-minute JWT and creates a refresh token (only its hash is stored).
 6. The controller sets two httpOnly cookies. JavaScript in the browser can never read them.
 7. `ResponseEnvelopeInterceptor` wraps the result as `{ data, meta, error }`. If anything threw, `AllExceptionsFilter` builds the error version instead.
-8. `LoggingInterceptor` logs method, path, status and duration as JSON.
+8. When the response closes, `requestLogger` (`common/logger/`) writes one JSON line with the request id, method, path, status, duration and user id. The same id is in the `x-request-id` response header.
 
 ## 5. Database ideas used here
 
