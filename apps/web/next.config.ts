@@ -3,8 +3,8 @@ import type { NextConfig } from 'next';
 const API_URL = process.env.API_URL ?? 'http://localhost:4000';
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents stays off: pages returned 500 on Cloudflare Workers with it on, and every
+  // page here is static, so there is little to gain from it.
   reactCompiler: true,
   turbopack: {
     rules: {
