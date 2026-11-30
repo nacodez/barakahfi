@@ -9,6 +9,7 @@ export const envSchema = z.object({
   DIRECT_DATABASE_URL: z.url().optional(),
   REDIS_URL: z.url().optional(),
   WEB_ORIGIN: z.url(),
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_REFRESH_SECRET: z.string().min(32),
   /** Concurrent refreshes (e.g. two tabs) within this window aren't treated as token theft. */

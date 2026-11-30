@@ -4,10 +4,11 @@ import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
 import type { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
+import { pino } from 'pino';
 import type { Server, ServerOptions } from 'socket.io';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
-import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor';
+import { requestLogger } from './common/logger/logger.middleware';
 import type { Env } from './config/env';
 
 /** Socket.IO adapter whose CORS origin comes from the validated env (a decorator can't read it in time). */
@@ -29,12 +30,13 @@ class WebOriginIoAdapter extends IoAdapter {
 
 /** Shared by main.ts and the e2e tests so both run the exact same pipeline. */
 export function configureApp(app: INestApplication): void {
-  const webOrigin = app
-    .get<ConfigService<Env, true>>(ConfigService)
-    .get('WEB_ORIGIN', { infer: true });
+  const config = app.get<ConfigService<Env, true>>(ConfigService);
+  const webOrigin = config.get('WEB_ORIGIN', { infer: true });
   const origin = new URL(webOrigin).origin;
 
   app.useWebSocketAdapter(new WebOriginIoAdapter(app, origin));
+  // First, so every request is logged, including ones rejected below.
+  app.use(requestLogger(pino({ level: config.get('LOG_LEVEL', { infer: true }) })));
   app.use(helmet());
   app.use(cookieParser());
   app.enableCors({ origin, credentials: true });
@@ -63,5 +65,5 @@ export function configureApp(app: INestApplication): void {
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );
   app.useGlobalFilters(new AllExceptionsFilter());
-  app.useGlobalInterceptors(new LoggingInterceptor(), new ResponseEnvelopeInterceptor());
+  app.useGlobalInterceptors(new ResponseEnvelopeInterceptor());
 }

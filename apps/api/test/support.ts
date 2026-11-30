@@ -4,6 +4,7 @@ import request from 'supertest';
 import type { App } from 'supertest/types';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
+import { CacheService } from '../src/cache/cache.service';
 import { Prisma } from '../src/generated/prisma/client';
 import { PriceProvider, type Quote } from '../src/market/price-provider';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -83,6 +84,9 @@ export async function createContext(options: { listen?: boolean } = {}): Promise
     .useValue(prices)
     .overrideProvider(FinancialDataProvider)
     .useValue(financial)
+    // In memory, so fake test prices never reach the Redis your dev server reads.
+    .overrideProvider(CacheService)
+    .useValue(new CacheService())
     .compile();
 
   const app = moduleRef.createNestApplication();

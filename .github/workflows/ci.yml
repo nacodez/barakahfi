@@ -39,6 +39,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm --filter @barakahfi/api exec prisma migrate deploy
+      # e2e tests rely on the system categories and sample stocks.
+      - run: pnpm --filter @barakahfi/api db:seed
       - run: pnpm test
       - run: pnpm --filter @barakahfi/api test:e2e
       - run: pnpm build
