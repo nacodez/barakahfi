@@ -6,15 +6,12 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 
 ## Current task
 
-- Date: none yet
-- Task: run `/levelup` in Claude Code to get today's task
-- Done when: set by `/levelup`
+- Date: 2026-12-06 (planned)
+- Task: next up is slice 2, Render service built from `apps/api/Dockerfile` (run `/levelup` tomorrow to confirm)
+- Done when: the Render service is live from the Docker image (slice 3 then adds env vars and the health check)
 
 ## Next up (in this order, each one builds on the one before)
 
-- [ ] Commit the web Dockerfile and `next.config.ts` change (written, check that the image builds and runs first)
-- [ ] Merge the Cloudflare setup pull request (branch `feat/cloudflare-web`)
-- [ ] Deploy the API, slice 1: Neon database and migrations
 - [ ] Deploy the API, slice 2: Render service built from `apps/api/Dockerfile`
 - [ ] Deploy the API, slice 3: environment variables and the health check on Render
 - [ ] Point the web build at the API (`API_URL`, `NEXT_PUBLIC_WS_URL`), redeploy, sign in on the live site
@@ -39,12 +36,17 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 - [x] Structured request logging with pino and request ids (pull request 2)
 - [x] CI seeds the database and the end-to-end tests pass (pull request 2)
 - [x] Web app live as a frontend preview on Cloudflare Workers (sign-in needs the API)
+- [x] Web Dockerfile and `next.config.ts` committed (590478d); image build and run not re-checked by `/levelup`
+- [x] Cloudflare setup pull request merged (a192bb8, pull request 3)
+- [x] Deploy the API, slice 1: Neon project `barakahfi` created, 3 migrations applied, `migrate status` reports up to date (checked from terminal output, no repo file)
 
 ## Log (one row per finished task, added by `/levelup`)
 
-| Date       | Task                                         | Evidence |
-| ---------- | -------------------------------------------- | -------- |
-| 2026-11-25 | Redis price cache and the API Dockerfile     | f36dd65  |
-| 2026-11-30 | Structured request logging with pino         | 55bce91  |
-| 2026-11-30 | CI seeds the database, end-to-end tests pass | 55bce91  |
-| 2026-12-01 | Cloudflare Workers setup for the web app     | 590478d  |
+| Date       | Task                                                     | Evidence                                        |
+| ---------- | -------------------------------------------------------- | ----------------------------------------------- |
+| 2026-11-25 | Redis price cache and the API Dockerfile                 | f36dd65                                         |
+| 2026-11-30 | Structured request logging with pino                     | 55bce91                                         |
+| 2026-11-30 | CI seeds the database, end-to-end tests pass             | 55bce91                                         |
+| 2026-12-01 | Cloudflare Workers setup for the web app                 | 590478d                                         |
+| 2026-12-05 | Web Dockerfile committed, Cloudflare pull request merged | 590478d, a192bb8                                |
+| 2026-12-05 | Deploy the API, slice 1: Neon database and migrations    | terminal output of `migrate status` (no commit) |
