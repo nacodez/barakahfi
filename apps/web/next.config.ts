@@ -1,10 +1,16 @@
+import path from 'node:path';
 import type { NextConfig } from 'next';
 
 const API_URL = process.env.API_URL ?? 'http://localhost:4000';
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Only the Docker build sets this, so the Cloudflare build stays unchanged.
+  ...(process.env.BUILD_STANDALONE === 'true' && {
+    output: 'standalone' as const,
+    outputFileTracingRoot: path.join(__dirname, '../../'),
+  }),
+  // cacheComponents stays off: pages returned 500 on Cloudflare Workers with it on, and every
+  // page here is static, so there is little to gain from it.
   reactCompiler: true,
   turbopack: {
     rules: {
