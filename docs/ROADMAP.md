@@ -7,12 +7,11 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 ## Current task
 
 - Date: 2026-12-07 (planned)
-- Task: next up is pointing the web build at the API (`API_URL`, `NEXT_PUBLIC_WS_URL`), then redeploy and sign in on the live site (run `/levelup` to confirm)
-- Done when: you can register and sign in on the live Cloudflare site
+- Task: next up is Sentry for the API (run `/levelup` to confirm; it is also the weekly review day)
+- Done when: the API starts with and without a `SENTRY_DSN`, and a test error shows up in Sentry once a DSN is set
 
 ## Next up (in this order, each one builds on the one before)
 
-- [ ] Point the web build at the API (`API_URL`, `NEXT_PUBLIC_WS_URL`), redeploy, sign in on the live site
 - [ ] Sentry for the API (works without a `SENTRY_DSN`, so it does nothing until one is set)
 - [ ] Redis-backed throttler, so rate limits hold across several API instances
 - [ ] Stampede protection around the price provider call
@@ -38,16 +37,18 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 - [x] Redis service in CI and an integration test for the Redis cache (2723717, merged in 2a88dbe, pull request 4; CI ran the 3 cache tests against Redis)
 - [x] Deploy the API, slice 1: Neon project `my-first-project` (production branch), 3 migrations applied, `migrate status` reports up to date (checked from terminal output, no repo file)
 - [x] Deploy the API, slices 2 and 3: Render service `barakahfi-api` built from `apps/api/Dockerfile`, env vars and health check set; `GET https://barakahfi-api.onrender.com/api/v1/health` returned `status: ok`, `db: up`, `redis: disabled` (checked with curl, no commit)
+- [x] Point the web build at the API: web built with `API_URL` and `NEXT_PUBLIC_WS_URL` set at build time and redeployed from the terminal; `/api/v1/health` through `barakahfi.nazikdigital.workers.dev` returns `status: ok`, and sign-in works on the live site (checked by hand, no commit)
 
 ## Log (one row per finished task, added by `/levelup`)
 
-| Date       | Task                                                      | Evidence                                        |
-| ---------- | --------------------------------------------------------- | ----------------------------------------------- |
-| 2026-11-25 | Redis price cache and the API Dockerfile                  | f36dd65                                         |
-| 2026-11-30 | Structured request logging with pino                      | 55bce91                                         |
-| 2026-11-30 | CI seeds the database, end-to-end tests pass              | 55bce91                                         |
-| 2026-12-01 | Cloudflare Workers setup for the web app                  | 590478d                                         |
-| 2026-12-05 | Web Dockerfile committed, Cloudflare pull request merged  | 590478d, a192bb8                                |
-| 2026-12-05 | Deploy the API, slice 1: Neon database and migrations     | terminal output of `migrate status` (no commit) |
-| 2026-12-06 | Redis service in CI and Redis cache integration test      | 2723717, 2a88dbe                                |
-| 2026-12-06 | Deploy the API, slices 2 and 3: Render service and health | live `/api/v1/health` returned ok (no commit)   |
+| Date       | Task                                                      | Evidence                                         |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------ |
+| 2026-11-25 | Redis price cache and the API Dockerfile                  | f36dd65                                          |
+| 2026-11-30 | Structured request logging with pino                      | 55bce91                                          |
+| 2026-11-30 | CI seeds the database, end-to-end tests pass              | 55bce91                                          |
+| 2026-12-01 | Cloudflare Workers setup for the web app                  | 590478d                                          |
+| 2026-12-05 | Web Dockerfile committed, Cloudflare pull request merged  | 590478d, a192bb8                                 |
+| 2026-12-05 | Deploy the API, slice 1: Neon database and migrations     | terminal output of `migrate status` (no commit)  |
+| 2026-12-06 | Redis service in CI and Redis cache integration test      | 2723717, 2a88dbe                                 |
+| 2026-12-06 | Deploy the API, slices 2 and 3: Render service and health | live `/api/v1/health` returned ok (no commit)    |
+| 2026-12-06 | Point the web build at the API, sign in on the live site  | live site health and sign-in checked (no commit) |
