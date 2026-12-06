@@ -7,11 +7,12 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 ## Current task
 
 - Date: 2026-12-07 (planned)
-- Task: next up is Sentry for the API (run `/levelup` to confirm; it is also the weekly review day)
-- Done when: the API starts with and without a `SENTRY_DSN`, and a test error shows up in Sentry once a DSN is set
+- Task: next up is Cloudflare Builds, so the web app deploys on every push to `main` (run `/levelup` to confirm; it is also the weekly review day)
+- Done when: a merge to `main` changes the live site without typing the build and deploy commands, and `/api/v1/health` through the site still returns `status: ok`
 
 ## Next up (in this order, each one builds on the one before)
 
+- [ ] Cloudflare Builds: deploy the web app on every push to `main` (build variables `API_URL` and `NEXT_PUBLIC_WS_URL` set at build time)
 - [ ] Sentry for the API (works without a `SENTRY_DSN`, so it does nothing until one is set)
 - [ ] Redis-backed throttler, so rate limits hold across several API instances
 - [ ] Stampede protection around the price provider call
