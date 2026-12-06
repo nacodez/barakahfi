@@ -10,7 +10,7 @@
     "typecheck": "prisma generate && tsc --noEmit",
     "test": "prisma generate && vitest run",
     "test:watch": "vitest",
-    "test:e2e": "prisma generate && vitest run --config vitest.e2e.config.ts",
+    "test:e2e": "prisma generate --no-hints && vitest run --config vitest.e2e.config.ts",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",

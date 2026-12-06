@@ -15,6 +15,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://barakahfi:barakahfi@localhost:5432/barakahfi_test
       WEB_ORIGIN: http://localhost:3100
+      REDIS_URL: redis://localhost:6379
       JWT_ACCESS_SECRET: ci-access-secret-ci-access-secret-0000
       JWT_REFRESH_SECRET: ci-refresh-secret-ci-refresh-secret-000
     services:
@@ -27,6 +28,11 @@ jobs:
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U barakahfi" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4

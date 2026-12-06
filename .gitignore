@@ -13,3 +13,7 @@ next-env.d.ts
 playwright-report
 test-results
 apps/api/src/generated
+apps/api/.agents/
+apps/api/.claude/
+apps/api/.windsurf/
+apps/api/skills-lock.json
