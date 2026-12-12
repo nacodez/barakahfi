@@ -14,6 +14,12 @@ Turborepo · Next.js 16 · NestJS 12 · PostgreSQL 18 + Prisma 7 · TypeScript 6
 
 > **Sample data.** The screening ratios and verdicts shipped with the demo are illustrative placeholders, not real Sharia screening results (prices are real). They are labelled as such throughout the UI. A production deployment should replace the data source with a licensed provider such as Musaffa, Zoya or IdealRatings; the app only depends on the `FinancialDataProvider` interface for this.
 
+## Live
+
+- Web: https://barakahfi.nazikdigital.workers.dev (Cloudflare Workers, deploys from `main`)
+- API health: https://barakahfi-api.onrender.com/api/v1/health (Render, Docker; the free instance sleeps, so the first request can take about a minute)
+- Database: Neon Postgres. Redis is not connected in production yet (`redis: "disabled"` in the health check).
+
 ## Layout
 
 ```
