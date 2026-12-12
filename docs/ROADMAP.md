@@ -6,13 +6,12 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 
 ## Current task
 
-- Date: 2026-12-07 (planned)
-- Task: next up is Cloudflare Builds, so the web app deploys on every push to `main` (run `/levelup` to confirm; it is also the weekly review day)
-- Done when: a merge to `main` changes the live site without typing the build and deploy commands, and `/api/v1/health` through the site still returns `status: ok`
+- Date: 2026-12-13 (planned)
+- Task: next up is Sentry for the API (run `/levelup` to confirm; it is also the weekly review day)
+- Done when: the API starts with and without a `SENTRY_DSN`, and a test error shows up in Sentry once a DSN is set
 
 ## Next up (in this order, each one builds on the one before)
 
-- [ ] Cloudflare Builds: deploy the web app on every push to `main` (build variables `API_URL` and `NEXT_PUBLIC_WS_URL` set at build time)
 - [ ] Sentry for the API (works without a `SENTRY_DSN`, so it does nothing until one is set)
 - [ ] Redis-backed throttler, so rate limits hold across several API instances
 - [ ] Stampede protection around the price provider call
@@ -39,6 +38,7 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 - [x] Deploy the API, slice 1: Neon project `my-first-project` (production branch), 3 migrations applied, `migrate status` reports up to date (checked from terminal output, no repo file)
 - [x] Deploy the API, slices 2 and 3: Render service `barakahfi-api` built from `apps/api/Dockerfile`, env vars and health check set; `GET https://barakahfi-api.onrender.com/api/v1/health` returned `status: ok`, `db: up`, `redis: disabled` (checked with curl, no commit)
 - [x] Point the web build at the API: web built with `API_URL` and `NEXT_PUBLIC_WS_URL` set at build time and redeployed from the terminal; `/api/v1/health` through `barakahfi.nazikdigital.workers.dev` returns `status: ok`, and sign-in works on the live site (checked by hand, no commit)
+- [x] Cloudflare Builds: the web app deploys from GitHub on every push to `main` (8f76ac9, Cloudflare deployment 0dfcb10f built from `main` in 2m 1s; root `apps/web`, build variables `API_URL`, `NEXT_PUBLIC_WS_URL`, `NODE_VERSION`)
 
 ## Log (one row per finished task, added by `/levelup`)
 
@@ -53,3 +53,4 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 | 2026-12-06 | Redis service in CI and Redis cache integration test      | 2723717, 2a88dbe                                 |
 | 2026-12-06 | Deploy the API, slices 2 and 3: Render service and health | live `/api/v1/health` returned ok (no commit)    |
 | 2026-12-06 | Point the web build at the API, sign in on the live site  | live site health and sign-in checked (no commit) |
+| 2026-12-06 | Cloudflare Builds: web deploys on push to `main`          | 8f76ac9, Cloudflare deployment 0dfcb10f          |
