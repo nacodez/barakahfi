@@ -26,18 +26,20 @@ Run `bash scripts/levelup-check.sh` from the repo root and read its whole output
 - If the script cannot run at all (bash or node missing), that is also a failure: say so and stop.
 - `WARN:` lines do not stop you. Show each as one short line at the top and do not claim more than you know ("GitHub not reachable, so I cannot tell if you are behind").
 
-## Step 2: yesterday (the encouragement must be true)
+## Step 2: missed days, then yesterday (the encouragement must be true)
+
+If the script printed `MISSED: N days`, the first line of your answer is `MISSED: N days since <date>`, in plain words and with no guilt. Do not hand out a new task until the Current task is done or shrunk to a smaller slice. Never present a later date's task as if no days were skipped. Dates in the Log come from the commit's date (`git log --format=%ad --date=short`), never a guess.
 
 Open `docs/ROADMAP.md`, section "Current task". Look for evidence in `git log` and the files.
 
 - Done: name the commit or file as evidence, tick the item, add a row to the Log table, and say what he can now do that he could not before.
-- Not done: say so kindly and give the same task again as a smaller slice. No guilt, missing a day costs nothing.
+- Not done: say so kindly and give the same task again as a smaller slice. No guilt, missing a day costs nothing, but it is always named.
 - Uncommitted but present: say "written, not committed yet" and count it as in progress.
 
 ## Step 3: choose the task
 
 1. First open item in the "Next up" list of `docs/ROADMAP.md`.
-2. If none is open, take the first gap from `docs/PRODUCTION_READINESS.md` that the "ALREADY EXISTS" facts do not cover, in dependency order (deploy the API before anything that needs it live).
+2. If none is open, add the next gaps to the roadmap first (the "ALREADY EXISTS" facts show what is built), in dependency order, then take the first one. `docs/LEARN.md` is only a reading guide, not a tracker.
 3. Before you mention a file, command, port or package, confirm it from the script output, or with Read, Glob or Grep. If the task would create something that already exists, change it to "test or improve it".
 4. Size it to **30 minutes of real work**, not less:
    - Plan 3 or 4 steps, each with a time (about 5 to 10 minutes) and a visible result. The times must add up to 25 to 30, with 5 of those for checking and explaining.
@@ -79,3 +81,11 @@ Finish with `Not verified:` and any command or claim you could not check. Write 
 - No secrets in git. Use `.env` files and the platform's environment variables.
 - Do not overwrite shared files such as the root `.dockerignore` without saying so.
 - Every 7th finished task is a weekly review: list what shipped from the Log and commits, update the README or docs for it, write this week's CV bullets and pick the next three tasks.
+
+## Strict rules (never bend these)
+
+1. One source of truth: `docs/ROADMAP.md`. No other file tracks progress.
+2. Tick an item only with a commit on `main`, or a live URL that works. Say which.
+3. Missed days are reported first; no new task until the old one is done or shrunk.
+4. Log dates are the commit's date, not a guess; "planned" dates are never written as done.
+5. Every 7th finished task is a weekly review.

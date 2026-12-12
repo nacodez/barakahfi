@@ -43,7 +43,7 @@ git status --porcelain | head -15 | sed 's/^/  /'
 echo
 echo "== REQUIRED FILES"
 for f in package.json pnpm-workspace.yaml .nvmrc apps/api/package.json apps/web/package.json \
-         docs/PRODUCTION_READINESS.md docs/ROADMAP.md; do
+         docs/ROADMAP.md; do
   if [ -s "$f" ]; then echo "ok: $f"; else fail "missing or empty: $f"; fi
 done
 
@@ -70,26 +70,31 @@ for p in apps/api/package.json apps/web/package.json; do
 done
 
 echo
-echo "== READINESS GAPS (docs/PRODUCTION_READINESS.md, 'still missing' table)"
-if [ -s docs/PRODUCTION_READINESS.md ]; then
-  awk '/^## What is still missing/{on=1;next} /^## /{on=0} on && /^\|/ {print}' docs/PRODUCTION_READINESS.md \
-    | sed '1,2d' | awk -F'|' '{gsub(/^ +| +$/,"",$2); print "gap: " $2}'
-fi
-
-echo
 echo "== ROADMAP (docs/ROADMAP.md)"
 if [ -s docs/ROADMAP.md ]; then
   done_n=$(grep -c '^- \[x\]' docs/ROADMAP.md); todo_n=$(grep -c '^- \[ \]' docs/ROADMAP.md)
   echo "ticked: $done_n  open: $todo_n"
   grep -n '^- \[ \]' docs/ROADMAP.md | head -3 | sed 's/^/next: line /'
-  [ "$todo_n" = "0" ] && warn "no open items in ROADMAP.md; pick from the readiness gaps and add them"
+  [ "$todo_n" = "0" ] && warn "no open items in ROADMAP.md; add the next gaps to it before planning"
   # Completed days are rows like "| 2026-12-02 | task | evidence |" in the Log table.
   since=$(date -v-6d +%Y-%m-%d 2>/dev/null || date -d '6 days ago' +%Y-%m-%d)
   log_total=$(grep -cE '^\| 20[0-9]{2}-[0-9]{2}-[0-9]{2} \|' docs/ROADMAP.md)
   log_week=$(grep -E '^\| 20[0-9]{2}-[0-9]{2}-[0-9]{2} \|' docs/ROADMAP.md | awk -F'|' -v s="$since" '{gsub(/ /,"",$2); if ($2>=s) n++} END{print n+0}')
   log_last=$(grep -E '^\| 20[0-9]{2}-[0-9]{2}-[0-9]{2} \|' docs/ROADMAP.md | awk -F'|' '{gsub(/ /,"",$2); print $2}' | sort | tail -1)
   echo "log: $log_total finished tasks in total, $log_week in the last 7 days, last on ${log_last:-never}"
-  echo "today: $(date +%Y-%m-%d)"
+  today=$(date +%Y-%m-%d)
+  echo "today: $today"
+  # Missed days: today minus the last FINISHED task in the Log. Docs-only commits do not count.
+  last_commit=$(git log -1 --format=%cd --date=short origin/main 2>/dev/null || git log -1 --format=%cd --date=short)
+  latest="${log_last:-$last_commit}"
+  to_s() { date -j -f %Y-%m-%d "$1" +%s 2>/dev/null || date -d "$1" +%s; }
+  gap=$(( ( $(to_s "$today") - $(to_s "$latest") ) / 86400 ))
+  echo "last finished task: $latest (last commit on main: $last_commit)"
+  if [ "$gap" -ge 2 ]; then
+    echo "MISSED: $gap days since the last finished task ($latest)"
+  else
+    echo "missed days: none"
+  fi
 fi
 
 echo

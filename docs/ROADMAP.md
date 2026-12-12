@@ -6,7 +6,7 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 
 ## Current task
 
-- Date: 2026-12-13 (planned)
+- Date: 2026-12-12 (planned; Saturday, weekly review first)
 - Task: next up is Sentry for the API (run `/levelup` to confirm; it is also the weekly review day)
 - Done when: the API starts with and without a `SENTRY_DSN`, and a test error shows up in Sentry once a DSN is set
 
@@ -28,7 +28,7 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 - [x] Auth, accounts, transactions, budgets, reports
 - [x] Portfolio, halal screener, zakat calculator, live prices and WebSocket updates
 - [x] Redis price cache and `/health` reporting Redis (pull request 1)
-- [x] API Dockerfile, built and run against local Postgres and Redis (pull request 1, see `docs/PRODUCTION_READINESS.md`)
+- [x] API Dockerfile, built and run against local Postgres and Redis (pull request 1, design notes in `docs/LEARN.md` section 10)
 - [x] Structured request logging with pino and request ids (pull request 2)
 - [x] CI seeds the database and the end-to-end tests pass (pull request 2)
 - [x] Web app live as a frontend preview on Cloudflare Workers (sign-in needs the API)
@@ -53,4 +53,4 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 | 2026-12-06 | Redis service in CI and Redis cache integration test      | 2723717, 2a88dbe                                 |
 | 2026-12-06 | Deploy the API, slices 2 and 3: Render service and health | live `/api/v1/health` returned ok (no commit)    |
 | 2026-12-06 | Point the web build at the API, sign in on the live site  | live site health and sign-in checked (no commit) |
-| 2026-12-06 | Cloudflare Builds: web deploys on push to `main`          | 8f76ac9, Cloudflare deployment 0dfcb10f          |
+| 2026-12-07 | Cloudflare Builds: web deploys on push to `main`          | 8f76ac9, Cloudflare deployment 0dfcb10f          |
