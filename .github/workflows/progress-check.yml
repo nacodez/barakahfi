@@ -1,0 +1,48 @@
+name: Progress check
+
+# Opens one GitHub issue (GitHub emails you) when no task has been finished
+# for 3 or more days. The last finished task is the newest dated row in the
+# Log table of docs/ROADMAP.md. Docs-only commits do not count.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LIMIT_DAYS: 3
+      TITLE: Missed days on the BarakahFi roadmap
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count days since the last finished task
+        id: gap
+        run: |
+          last=$(grep -E '^\| 20[0-9]{2}-[0-9]{2}-[0-9]{2} \|' docs/ROADMAP.md | awk -F'|' '{gsub(/ /,"",$2); print $2}' | sort | tail -1)
+          if [ -z "$last" ]; then echo "No Log rows found in docs/ROADMAP.md"; exit 1; fi
+          days=$(( ( $(date -u +%s) - $(date -u -d "$last" +%s) ) / 86400 ))
+          echo "last=$last" >> "$GITHUB_OUTPUT"
+          echo "days=$days" >> "$GITHUB_OUTPUT"
+          echo "Last finished task: $last ($days days ago)"
+
+      - name: Open an issue when days were missed
+        if: ${{ fromJSON(steps.gap.outputs.days) >= fromJSON(env.LIMIT_DAYS) }}
+        run: |
+          open=$(gh issue list --state open --search "$TITLE in:title" --json number --jq 'length')
+          if [ "$open" != "0" ]; then echo "An issue is already open."; exit 0; fi
+          gh issue create --title "$TITLE" --body "Last finished task: ${{ steps.gap.outputs.last }} (${{ steps.gap.outputs.days }} days ago). Run /levelup, finish or shrink the current task in docs/ROADMAP.md, then close this issue."
+
+      - name: Close the issue once you are back on track
+        if: ${{ fromJSON(steps.gap.outputs.days) < fromJSON(env.LIMIT_DAYS) }}
+        run: |
+          for n in $(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Back on track, closing."
+          done
