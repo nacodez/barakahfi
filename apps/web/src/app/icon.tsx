@@ -14,11 +14,11 @@ export default function Icon() {
         justifyContent: 'center',
         background: '#047857',
         color: 'white',
-        fontSize: 300,
+        fontSize: 240,
         fontWeight: 700,
       }}
     >
-      B
+      Bf
     </div>,
     size,
   );

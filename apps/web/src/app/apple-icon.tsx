@@ -14,11 +14,11 @@ export default function AppleIcon() {
         justifyContent: 'center',
         background: '#047857',
         color: 'white',
-        fontSize: 110,
+        fontSize: 88,
         fontWeight: 700,
       }}
     >
-      B
+      Bf
     </div>,
     size,
   );
