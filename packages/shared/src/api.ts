@@ -217,3 +217,20 @@ export interface AccountDto {
   archivedAt: string | null;
   createdAt: string;
 }
+
+/** A real, live quote for the public home page. No screening or compliance claim is made. */
+export interface FeaturedQuoteDto {
+  symbol: string;
+  name: string;
+  price: string;
+  currency: string;
+  /** Percent change against the previous close, or null if the feed gave no previous close. */
+  changePercent: number | null;
+}
+
+export interface FeaturedQuotesDto {
+  quotes: FeaturedQuoteDto[];
+  /** "live" when fetched now, "cached" when the feed failed and the last known quotes are shown. */
+  source: 'live' | 'cached';
+  asOf: string;
+}

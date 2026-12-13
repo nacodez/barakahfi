@@ -6,9 +6,9 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 
 ## Current task
 
-- Date: 2026-12-12
-- Task: weekly review, then Sentry for the API, slice 1 of 2 (install `@sentry/nestjs`, start it only when `SENTRY_DSN` is set)
-- Done when: `pnpm --filter @barakahfi/api typecheck` passes and the API boots with and without `SENTRY_DSN` set
+- Date: 2026-12-13
+- Task: Sentry for the API, slice 2 of 2 (create a free Sentry project, set `SENTRY_DSN` on Render only, add a temporary route that throws, confirm the error appears in Sentry, then remove the route)
+- Done when: a test error from the live API shows up in the Sentry dashboard and the temporary route is deleted
 
 ## Next up (in this order, each one builds on the one before)
 
@@ -54,3 +54,4 @@ A box is ticked only when the repo shows the evidence (a commit or a file). Open
 | 2026-12-06 | Deploy the API, slices 2 and 3: Render service and health | live `/api/v1/health` returned ok (no commit)    |
 | 2026-12-06 | Point the web build at the API, sign in on the live site  | live site health and sign-in checked (no commit) |
 | 2026-12-07 | Cloudflare Builds: web deploys on push to `main`          | 8f76ac9, Cloudflare deployment 0dfcb10f          |
+| 2026-12-13 | Sentry for the API, slice 1: optional `@sentry/nestjs`    | ca20211                                          |

@@ -1,6 +1,7 @@
 import { ServiceUnavailableException } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client';
 import { CacheService } from '../cache/cache.service';
+import { FeaturedService, FEATURED_TTL_MS } from './featured.service';
 import { FxService } from './fx.service';
 import { MetalsService } from './metals.service';
 import { PriceProvider, type Quote } from './price-provider';
@@ -113,5 +114,35 @@ describe('MetalsService', () => {
       new CacheService(),
     );
     await expect(m.perGram('gold', 'USD')).rejects.toBeInstanceOf(ServiceUnavailableException);
+  });
+});
+
+describe('FeaturedService', () => {
+  it('returns real quotes with the day change and caches them', async () => {
+    const p = new FakeProvider({ AAPL: 110, MSFT: 200 });
+    const f = new FeaturedService(p, new CacheService());
+    const r = await f.get();
+    expect(r.source).toBe('live');
+    expect(r.quotes.map((q) => q.symbol)).toEqual(['AAPL', 'MSFT']); // no quote means no row
+    expect(r.quotes[0]?.price).toBe('110.00');
+    await f.get();
+    expect(p.calls).toBe(1);
+  });
+
+  it('shows the last known quotes, flagged as cached, when the feed fails later', async () => {
+    const p = new FakeProvider({ AAPL: 110 });
+    const cache = new CacheService();
+    const f = new FeaturedService(p, cache);
+    await f.get();
+    const entry = (await cache.get<{ quotes: unknown[]; at: number }>('market:featured'))!;
+    await cache.set('market:featured', { ...entry, at: Date.now() - FEATURED_TTL_MS - 1 }, 60);
+    p.set({});
+    expect((await f.get()).source).toBe('cached');
+  });
+
+  it('errors when there is nothing live and nothing cached', async () => {
+    await expect(
+      new FeaturedService(new FakeProvider(), new CacheService()).get(),
+    ).rejects.toBeInstanceOf(ServiceUnavailableException);
   });
 });
