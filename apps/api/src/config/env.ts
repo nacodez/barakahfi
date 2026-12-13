@@ -8,6 +8,7 @@ export const envSchema = z.object({
   /** Neon/pgBouncer: pooled URL for the app, direct URL for migrations. */
   DIRECT_DATABASE_URL: z.url().optional(),
   REDIS_URL: z.url().optional(),
+  SENTRY_DSN: z.url().optional(),
   WEB_ORIGIN: z.url(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   JWT_ACCESS_SECRET: z.string().min(32),
